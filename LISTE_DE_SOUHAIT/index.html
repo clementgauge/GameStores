@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Liste de souhaits</title>
+    <link rel="stylesheet" href="Style.css" />
+  </head>
+  <body>
+
+  <a href="../PANIER/PANIER.html" class="btn-panier">🛒 Voir le panier</a>
+
+    <div class="Policia">
+      <button class="buttonA" onclick="Acctualiser()">Debug</button>
+
+      <div class="gridTitle">
+        <div class="item gridCase">
+          <img src="PFP.webp" class="imgSizeT" alt="PFP">
+        </div>
+        <div class="item gridCase gridTextTitle">Liste de souhait de [Utilisateur]</div>
+      </div>
+
+      <div id="RiskOfRain2"></div>
+      <div id="EldenRing"></div>
+      <div id="Kenshi"></div>
+      <div id="Ultrakill"></div>
+      <div id="Maniflor"></div>
+      <div id="Subnautica"></div>
+      <div id="Undertale"></div>
+    </div>
+
+    <script>
+
+function getFlag(key) {
+  const value = localStorage.getItem(key);
+  if (value === null) {
+    return 0;
+  }
+  return parseInt(value);
+}
+
+
+      // qu'ècequi est stoker en local
+      window.state = {
+  ManiflorGarden: getFlag("ManiflorGarden"),
+  Undertale: getFlag("Undertale"),
+  RiskOfRain2: getFlag("RiskOfRain2"),
+  Kenshi: getFlag("Kenshi"),
+  Ultrakill: getFlag("Ultrakill"),
+  EldenRing: getFlag("EldenRing"),
+  Subnautica: getFlag("Subnautica")
+      };
+
+      // Rendu
+      function render() {
+        const s = window.state;
+
+        const mount = (id, html) => { document.getElementById(id).innerHTML = html || ""; };
+
+        mount("RiskOfRain2", s.RiskOfRain2 ? `
+          <div class="rectangleiInsideYourMind">
+            <div class="gridItem">
+              <div class="item gridCase"><img src="RiskOfRain2.jpeg" title="no rain in this game" class="imgSize" alt=""></div>
+              <div class="item gridCase gridCaseT">
+                Risk of Rain 2 <br>
+                <button class="buttonS" title="there is no risk without the rain" onclick="SupPanier('RiskOfRain2')">Supprimer</button>
+                <span title = "95% d'evaluation positive pour Risk Of Rain 2"><h6>Evaluation Globales : <div class = "EvaluationB">Extrêmement positives</div></h6></span>
+              </div>
+              <div class="item gridCaseA">
+                <a class="gridCaseA1">24,99€</a>
+                <button class="buttonM" onclick="Panier('RiskOfRain2')">Ajouter au panier</button>
+              </div>
+            </div>
+          </div>` : "");
+
+        mount("EldenRing", s.EldenRing ? `
+          <div class="rectangleiInsideYourMind">
+            <div class="gridItem">
+              <div class="item gridCase"><img src="EldenRing.jpeg" title="MAY CHAOS TAKE THE WORLD" class="imgSize" alt=""></div>
+              <div class="item gridCase gridCaseT">
+                Elden Ring <br>
+                <button class="buttonS" title="you are maidenless" onclick="SupPanier('EldenRing')">Supprimer</button>
+                <span title = "94% d'evaluation positive pour Elden Ring"><h6>Evaluation Globales : <div class = "EvaluationB">très positives</div></h6></span>
+              </div>
+              <div class="item gridCaseA">
+                <a class="gridCaseA1">59,99€</a>
+                <button class="buttonM" onclick="Panier('EldenRing')">Ajouter au panier</button>
+              </div>
+            </div>
+          </div>` : "");
+
+        mount("Kenshi", s.Kenshi ? `
+          <div class="rectangleiInsideYourMind">
+            <div class="gridItem">
+              <div class="item gridCase"><img src="Kenshi.webp" title="ryhme with grug" class="imgSize" alt=""></div>
+              <div class="item gridCase gridCaseT">
+                Kenshi <br>
+                <button class="buttonS" title="the sacred nation is comming for you" onclick="SupPanier('Kenshi')">Supprimer</button>
+                <span title = "94% d'evaluation positive pour Kenshi"><h6>Evaluation Globales : <div class = "EvaluationB">très positives</div></h6></span>
+              </div>
+              <div class="item gridCaseA">
+                <a class="gridCaseA1">26,99€</a>
+                <button class="buttonM" onclick="Panier('Kenshi')">Ajouter au panier</button>
+              </div>
+            </div>
+          </div>` : "");
+
+        mount("Ultrakill", s.Ultrakill ? `
+          <div class="rectangleiInsideYourMind">
+            <div class="gridItem">
+              <div class="item gridCase"><img src="Ultrakill.jpg" title=
+"
+THE WORLD IS YOUR CANVAS
+
+SO TAKE UP YOUR BRUSH
+
+AND PAINT
+
+THE WORLD
+
+R E D" class="imgSize" alt=""></div>
+              <div class="item gridCase gridCaseT">
+                Ultrakill <br>
+                <button class="buttonS" title="Reconstruct What ???" onclick="SupPanier('Ultrakill')">Supprimer</button>
+                <span title = "98% d'evaluation positive pour Ultrakill"><h6>Evaluation Globales : <div class = "EvaluationB">Extrêmement positives</div></h6></span>
+              </div>
+              <div class="item gridCaseA">
+                <a class="gridCaseA1">23,99€</a>
+                <button class="buttonM" onclick="Panier('Ultrakill')">Ajouter au panier</button>
+              </div>
+            </div>
+          </div>` : "");
+
+        mount("Maniflor", s.ManiflorGarden ? `
+          <div class="rectangleiInsideYourMind">
+            <div class="gridItem">
+              <div class="item gridCase"><img src="Maniflor.webp" title="flashbang game" class="imgSize" alt=""></div>
+              <div class="item gridCase gridCaseT">
+                Manifold Garden <br>
+                <button class="buttonS" title="are you sure ???" onclick="SupPanier('ManiflorGarden')">Supprimer</button>
+                <span title = "95% d'evaluation positive pour Manifold Garden"><h6>Evaluation Globales : <div class = "EvaluationB">Extrêmement positives</div></h6></span>
+              </div>
+              <div class="item gridCaseA">
+                <a class="gridCaseA1">19,50€</a>
+                <button class="buttonM" onclick="Panier('ManiflorGarden')">Ajouter au panier</button>
+              </div>
+            </div>
+          </div>` : "");
+
+        mount("Subnautica", s.Subnautica ? `
+          <div class="rectangleiInsideYourMind">
+            <div class="gridItem">
+              <div class="item gridCase"><img src="Subnautica.jpeg" title="Drowning simulator" class="imgSize" alt=""></div>
+              <div class="item gridCase gridCaseT">
+                Subnautica <br>
+                <button class="buttonS" title="Detecting multiple leviathan class lifeforms in the region. 
+Are you certain whatever you're doing is worth it?" onclick="SupPanier('Subnautica')">Supprimer</button>
+                <span title = "96% d'evaluation positive pour Subnautica"><h6>Evaluation Globales : <div class = "EvaluationB">Extrêmement positives</div></h6></span>
+              </div>
+              <div class="item gridCaseA">
+                <a class="gridCaseA1">29,99€</a>
+                <button class="buttonM" onclick="Panier('Subnautica')">Ajouter au panier</button>
+              </div>
+            </div>
+          </div>` : "");
+
+        mount("Undertale", s.Undertale ? `
+          <div class="rectangleiInsideYourMind">
+            <div class="gridItem">
+              <div class="item gridCase"><img src="Undertale.webp" title="
+Driving in my car
+Right after a beer
+Hey, that bump is shaped like a deer
+DUI?
+How about you die?
+I'll go a hundred miles
+An hour
+
+Little do you know
+I filled up on gas
+I'ma get your fountain making ass
+Pulverize this fuck
+With my Bergentrück
+It seems you're outta luck
+Truck!" class="imgSize" alt=""></div>
+              <div class="item gridCase gridCaseT">
+                Undertale <br>
+                <button class="buttonS" title="do you wanna have a bad time ?" onclick="SupPanier('Undertale')">Supprimer</button>
+                <span title = "97% d'evaluation positive pour Undertale"><h6>Evaluation Globales : <div class = "EvaluationB">Extrêmement positives</div></h6></span>
+              </div>
+              <div class="item gridCaseA">
+                <a class="gridCaseA1">9,99€</a>
+                <button class="buttonM" onclick="Panier('Undertale')">Ajouter au panier</button>
+              </div>
+            </div>
+          </div>` : "");
+      }
+
+ 
+function Panier(key) {
+
+  // Liste des jeux connus (nom, prix, image)
+  const jeuxInfo = {
+    RiskOfRain2:      { nom: "Risk of Rain 2", prix: 24.99, image: "RiskOfRain2.jpeg" },
+    EldenRing:        { nom: "Elden Ring", prix: 59.99, image: "EldenRing.jpeg" },
+    Kenshi:           { nom: "Kenshi", prix: 26.99, image: "Kenshi.webp" },
+    Ultrakill:        { nom: "Ultrakill", prix: 23.99, image: "Ultrakill.jpg" },
+    ManiflorGarden:   { nom: "Manifold Garden", prix: 19.50, image: "Maniflor.webp" },
+    Subnautica:       { nom: "Subnautica", prix: 29.99, image: "Subnautica.jpeg" },
+    Undertale:        { nom: "Undertale", prix: 9.99, image: "Undertale.webp" },
+  };
+
+  // Vérifie si le jeu existe dans la base
+  const jeu = jeuxInfo[key];
+  if (!jeu) {
+    console.error("Jeu inconnu : " + key);
+    return;
+  }
+
+  // Récupère le panier existant ou crée-en un vide
+  let panier = JSON.parse(localStorage.getItem("panier")) || [];
+
+  // Vérifie si le jeu est déjà dans le panier
+  let existant = panier.find(j => j.nom === jeu.nom);
+
+  if (existant) {
+    // Si déjà présent, augmente la quantité
+    existant.quantite++;
+  } else {
+    // Sinon, ajoute un nouvel objet de jeu
+    panier.push({
+      nom: jeu.nom,
+      prix: jeu.prix,
+      image: jeu.image,
+      quantite: 1
+    });
+  }
+
+  // Enregistre dans le localStorage
+  localStorage.setItem("panier", JSON.stringify(panier));
+
+  // Message utilisateur
+  alert(`🛒 ${jeu.nom} a été ajouté au panier !`);
+
+  localStorage.setItem(key, "0");
+window.state[key] = 0;
+render();
+
+}
+      function SupPanier(key) {
+  alert(key + " supprimé de votre liste");
+  localStorage.setItem(key, "0"); // stocke
+  window.state[key] = 0;          // met à jour
+  render();         
+      }
+
+      function Acctualiser() {
+ const allGames = ["ManiflorGarden","Undertale","RiskOfRain2","Kenshi","Ultrakill","EldenRing","Subnautica"];
+  
+  allGames.forEach(game => {
+    localStorage.setItem(game, "1");   // stocke
+    window.state[game] = 1;            // met à jour
+  });
+        render();
+      }
+
+      // render pour le lancement
+      document.addEventListener("DOMContentLoaded", render);
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+<!-------------------------------robot------------------------------>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  /* Container du robot */
+  #robot-helper {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 260px;
+    background: #000000;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+  }
+
+  /* Tête du robot */
+  .robot-face {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .robot-icon {
+    width: 40px;
+    height: 40px;
+    background: #4a90e2;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(250, 248, 248);
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  /* Bulle de texte */
+  #robot-message {
+    background: #5f74d3;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  /* Bouton */
+  #robot-button {
+    margin-top: 5px;
+    padding: 8px;
+    border: none;
+    background: #4a90e2;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  #robot-button:hover {
+    background: #3a78c0;
+  }
+
+
+  #close-robot {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+#close-robot:hover {
+  color: red;
+}
+
+</style>
+</head>
+<body>
+
+
+<div id="robot-helper" style="display:flex;">
+<button id="close-robot">✖</button>
+<div class="robot-face">
+<div class="robot-icon">🤖</div>
+<strong>Assistant</strong>
+</div>
+<div id="robot-message">Bonjour ! Je peux t'expliquer comment utiliser ce site. Clique sur le bouton !</div>
+<button id="robot-button">Expliquer</button>
+</div>
+
+
+<script>
+const message = document.getElementById("robot-message");
+const button = document.getElementById("robot-button");
+const page = "liste_de_souhaits"; // <--- CHANGE JUSTE CETTE LIGNE SELON LA PAGE
+
+
+let messages = [];
+
+
+
+if (page === "liste_de_souhaits") {
+messages = [
+"Ici il y a la liste des jeux que vous souhaitez acheter plus tard.",
+"Vous pouvez ensuite les mettre dans le panier quand vous voudrez.",
+];
+}
+
+
+let index = 0;
+
+// Définir le premier message selon la page
+if (messages.length > 0) {
+message.textContent = messages[0];
+}
+
+button.addEventListener("click", () => {
+  message.textContent = messages[index];
+  index++;
+
+  // Quand on a montré le dernier message → disparition du robot
+  if (index > messages.length) {
+    document.getElementById("robot-helper").style.display = "none";
+  }
+});
+
+
+
+const closeBtn = document.getElementById("close-robot");
+
+closeBtn.addEventListener("click", () => {
+  document.getElementById("robot-helper").style.display = "none";
+});
+
+
+</script>
+
+
+</body>
+</html>

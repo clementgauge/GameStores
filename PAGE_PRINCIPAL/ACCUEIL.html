@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>SteamWorld Store - Accueil</title>
+  <link rel="stylesheet" href="ACCUEIL.css" />
+  <script defer src="ACCUEIL.js"></script>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="../IMAGE/logosteamworld.jpg" alt="Logo">
+    <h1>SteamWorld Store</h1>
+  </div>
+  <nav>
+    <a href="ACCUEIL.html" class="active">Accueil</a>
+    <a href="../LISTE_DE_SOUHAIT/index.html">Liste de souhaits</a>
+    <a href="../PANIER/PANIER.html">🛒 Panier</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Bienvenue dans la boutique</h2>
+  <p>Ajoutez vos jeux favoris à vos souhaits ou directement au panier !</p>
+</section>
+
+<div class="titrejeux">
+<h2>Tous les jeux</h2>
+</div>
+
+
+
+<div class="game-grid">
+
+ <div class="zoom"> 
+  <div class="game-card" data-key="EldenRing">
+    <img src="../IMAGE/EldenRing.jpeg" alt="Elden Ring">
+    <h3>Elden Ring</h3>
+    <p class="prix">59,99 €</p>
+    <button class="add-to-wishlist">Ajouter</button>
+  </div>
+ </div>
+
+ <div class="zoom"> 
+  <div class="game-card" data-key="Kenshi">
+         <img src="../IMAGE/Kenshi.webp" alt="Kenshi">
+    <h3>Kenshi</h3>
+    <p class="prix">26,99 €</p>
+    <button class="add-to-wishlist">Ajouter</button>
+  </div>
+  </div>
+
+ <div class="zoom">
+  <div class="game-card" data-key="RiskOfRain2">
+    <img src="../IMAGE/RiskOfRain2.jpeg" alt="Risk of Rain 2">
+    <h3>Risk of Rain 2</h3>
+    <p class="prix">24,99 €</p>
+    <button class="add-to-wishlist">Ajouter</button>
+  </div>
+  </div>
+
+   <div class="zoom">
+  <div class="game-card" data-key="Ultrakill">
+    <img src="../IMAGE/Ultrakill.jpg" alt="Ultrakill">
+    <h3>Ultrakill</h3>
+    <p class="prix">23,99 €</p>
+    <button class="add-to-wishlist">Ajouter</button>
+  </div>
+  </div>
+
+   <div class="zoom">
+  <div class="game-card" data-key="ManiflorGarden">
+    <img src="../IMAGE/Maniflor.webp" alt="Manifold Garden">
+    <h3>Manifold Garden</h3>
+    <p class="prix">19,50 €</p>
+    <button class="add-to-wishlist">Ajouter</button>
+  </div>
+  </div>
+
+   <div class="zoom">
+  <div class="game-card" data-key="Subnautica">
+    <img src="../IMAGE/Subnautica.jpeg" alt="Subnautica">
+    <h3>Subnautica</h3>
+    <p class="prix">29,99 €</p>
+    <button class="add-to-wishlist">Ajouter</button>
+  </div>
+  </div>
+
+   <div class="zoom">
+  <div class="game-card" data-key="Undertale">
+    <img src="../IMAGE/Undertale.webp" alt="Undertale">
+    <h3>Undertale</h3>
+    <p class="prix">9,99 €</p>
+    <button class="add-to-wishlist">Ajouter</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<footer>
+  <p>SteamWorld Store - 2025</p>
+</footer>
+
+</body>
+</html>
+
+
+<!-------------------------------robot------------------------------>
+
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  /* Container du robot */
+  #robot-helper {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 260px;
+    background: #000000;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+  }
+
+  /* Tête du robot */
+  .robot-face {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .robot-icon {
+    width: 40px;
+    height: 40px;
+    background: #4a90e2;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(250, 248, 248);
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  /* Bulle de texte */
+  #robot-message {
+    background: #5f74d3;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  /* Bouton */
+  #robot-button {
+    margin-top: 5px;
+    padding: 8px;
+    border: none;
+    background: #4a90e2;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  #robot-button:hover {
+    background: #3a78c0;
+  }
+
+
+  #close-robot {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+#close-robot:hover {
+  color: red;
+}
+
+</style>
+</head>
+<body>
+
+
+<div id="robot-helper" style="display:flex;">
+<button id="close-robot">✖</button>
+<div class="robot-face">
+<div class="robot-icon">🤖</div>
+<strong>Assistant</strong>
+</div>
+<div id="robot-message">Bonjour ! Je peux t'expliquer comment utiliser ce site. Clique sur le bouton !</div>
+<button id="robot-button">Expliquer</button>
+</div>
+
+
+<script>
+const message = document.getElementById("robot-message");
+const button = document.getElementById("robot-button");
+const page = "accueil"; // <--- CHANGE JUSTE CETTE LIGNE SELON LA PAGE
+
+
+let messages = [];
+
+
+if (page === "accueil") {
+messages = [
+"Bonjour, vous êtes nouveaux ici!",
+"Je vais vous expliquer comment ça fonctionne.",
+"Ici on est dans la page principale : en bas, il y a la liste des jeux. Vous pouvez ajouter dans la liste de souhaits ceux que vous voudrez acheter plus tard.",
+];
+}
+
+
+if (page === "liste_de_souhaits") {
+messages = [
+"Ici il y a la liste des jeux que vous souhaitez acheter plus tard.",
+"Vous pouvez ensuite les mettre dans le panier quand vous voudrez.",
+];
+}
+
+
+if (page === "panier") {
+messages = [
+"Vous êtes toujours là, mmh.",
+"Ici on est dans le panier : c'est ici que vous pouvez acheter les jeux et voir le prix total à payer.",
+"Petit bonus : si vous voulez revenir à la page d'accueil ou à la liste de souhaits, les boutons sont en haut de la page.",
+];
+}
+
+
+let index = 0;
+
+
+button.addEventListener("click", () => {
+  message.textContent = messages[index];
+  index++;
+
+  // Quand on a montré le dernier message → disparition du robot
+  if (index > messages.length) {
+    document.getElementById("robot-helper").style.display = "none";
+  }
+});
+
+
+
+
+
+const closeBtn = document.getElementById("close-robot");
+
+closeBtn.addEventListener("click", () => {
+  document.getElementById("robot-helper").style.display = "none";
+});
+
+
+</script>
+
+
+</body>
+</html>

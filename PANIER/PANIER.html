@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Votre panier</title>
+  <link rel="stylesheet" href="PANIER.css">
+  <script defer src="PANIER.js"></script>
+</head>
+<body>
+
+
+  <header>
+  <nav>
+    <a href="../PAGE_PRINCIPAL/ACCUEIL.html" class="active">Accueil</a>
+    <a href="../LISTE_DE_SOUHAIT/index.html">Liste de souhaits</a>
+  </nav>
+</header>
+
+
+<h1>Votre panier</h1>
+
+<div class="container">
+  <div class="PRIXJEUX"></div>
+
+  <div class="total">
+    <h3>Total estimé</h3>
+    <p>0,00 €</p>
+    <button class="viderPanier">Vider le panier</button>
+  </div>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+<!-------------------------------robot------------------------------>
+
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+  /* Container du robot */
+  #robot-helper {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 260px;
+    background: #000000;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+  }
+
+  /* Tête du robot */
+  .robot-face {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .robot-icon {
+    width: 40px;
+    height: 40px;
+    background: #4a90e2;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(250, 248, 248);
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  /* Bulle de texte */
+  #robot-message {
+    background: #5f74d3;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  /* Bouton */
+  #robot-button {
+    margin-top: 5px;
+    padding: 8px;
+    border: none;
+    background: #4a90e2;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  #robot-button:hover {
+    background: #3a78c0;
+  }
+
+
+  #close-robot {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+#close-robot:hover {
+  color: red;
+}
+
+</style>
+</head>
+<body>
+
+
+<div id="robot-helper" style="display:flex;">
+<button id="close-robot">✖</button>
+<div class="robot-face">
+<div class="robot-icon">🤖</div>
+<strong>Assistant</strong>
+</div>
+<div id="robot-message">Bonjour ! Je peux t'expliquer comment utiliser ce site. Clique sur le bouton !</div>
+<button id="robot-button">Expliquer</button>
+</div>
+
+
+<script>
+const message = document.getElementById("robot-message");
+const button = document.getElementById("robot-button");
+const page = "panier";
+
+
+let messages = [];
+
+if (page === "panier") {
+messages = [
+"Ahh Vous êtes toujours là ;-)",
+"Ici on est dans le panier : c'est ici que vous pouvez acheter les jeux et voir le prix total à payer.",
+"Petit bonus : si vous voulez revenir à la page d'accueil ou à la liste de souhaits, les boutons sont en haut de la page.",
+];
+}
+
+
+let index = 0;
+
+// Définir le premier message selon la page
+if (messages.length > 0) {
+message.textContent = messages[0];
+}
+
+button.addEventListener("click", () => {
+  message.textContent = messages[index];
+  index++;
+
+  // Quand on a montré le dernier message → disparition du robot
+  if (index > messages.length) {
+    document.getElementById("robot-helper").style.display = "none";
+  }
+});
+
+
+
+//fermer le robot
+const closeBtn = document.getElementById("close-robot");
+
+closeBtn.addEventListener("click", () => {
+  document.getElementById("robot-helper").style.display = "none";
+});
+
+
+
+
+
+
+</script>
+
+
+</body>
+</html>

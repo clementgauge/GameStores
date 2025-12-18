@@ -1,0 +1,144 @@
+body {
+    background-color: #1b2838;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background-color: #141f2d;
+    border-bottom: 2px solid #2665d2;
+    align-items: center;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+header .logo img {
+    width: 60px;
+    border-radius: 8px;
+}
+
+header nav a {
+    color: #c7d5e0;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+header nav a.active {
+    color: #6bb7ff;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #0d1724;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+button {
+  width: 135px;
+  height: 45px;
+  border: 3px solid #315cfd;
+  border-radius: 45px;
+  transition: all 0.3s;
+  cursor: pointer;
+  background: white;
+  font-size: 1.2em;
+  font-weight: 550;
+}
+
+button:hover {
+  background: #315cfd;
+  color: white;
+  font-size: 1.5em;
+}
+
+
+.titrejeux{
+    margin-left: 45%;
+}
+
+/* Jeux */
+.popular {
+    margin: 50px auto;
+    text-align: center;
+}
+
+.game-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.game-card {
+    background-color: #141f2d;
+    width: 240px;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.game-card img {
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.game-card h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #c7d5e0;
+}
+
+.zoom {
+    transform: scale(1);
+    transition: .3s ease-in-out;
+}
+
+.zoom:hover {
+    transform: scale(1.1);
+}
+
+
+/* Footer */
+footer {
+    margin-top: 60px;
+    text-align: center;
+    padding: 20px;
+    background-color: #141f2d;
+    border-top: 2px solid #2665d2;
+}
+
+/* Notification quand on ajoute un jeu */
+.notification-souhait {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #1b85af;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  opacity: 0.9;
+  z-index: 1000;
+}
